@@ -1,0 +1,28 @@
+name: Native build and host tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  native-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build-only tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang gcc binutils-mingw-w64-x86-64 python3
+      - name: Host regression tests
+        run: |
+          for test in tests/test_*.sh; do
+            bash "$test" || exit 1
+          done
+      - name: Cross-build native Windows executable
+        env:
+          LD: x86_64-w64-mingw32-ld
+        run: bash tools/build-linux.sh
+      - name: Confirm Windows executable
+        run: file bin/*.exe

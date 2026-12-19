@@ -1,0 +1,12 @@
+/bin/
+/build/
+*.obj
+*.o
+*.exe
+*.dll
+*.lib
+*.zip
+*.ini
+*.pdb
+/BUILD-CHECK.txt
+/SHA256.txt

@@ -1,0 +1,19 @@
+LIBRARY GDI32.dll
+EXPORTS
+CreateSolidBrush
+DeleteObject
+CreateFontA
+TextOutA
+CreateCompatibleDC
+CreateCompatibleBitmap
+SelectObject
+SetBkMode
+SetTextAlign
+SetTextColor
+GetStockObject
+BitBlt
+DeleteDC
+CreatePen
+MoveToEx
+LineTo
+SetViewportOrgEx

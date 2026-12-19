@@ -1,0 +1,6 @@
+LIBRARY SETUPAPI.dll
+EXPORTS
+SetupDiGetClassDevsW
+SetupDiEnumDeviceInterfaces
+SetupDiGetDeviceInterfaceDetailW
+SetupDiDestroyDeviceInfoList

@@ -1,0 +1,8 @@
+LIBRARY HID.dll
+EXPORTS
+HidD_GetHidGuid
+HidD_GetAttributes
+HidD_GetPreparsedData
+HidD_FreePreparsedData
+HidP_GetCaps
+HidD_FlushQueue
