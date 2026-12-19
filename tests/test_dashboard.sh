@@ -28,6 +28,9 @@ metrics:
 .globl storageDisplay
 storageDisplay: .long -1,-1,-1,-1,-1,-1,-1,-1,0,0
 .zero 128
+.globl nvmeDisplay
+nvmeDisplay: .long -1,0
+.zero 288
 numBuffer: .zero 32
 .globl clientRect
 window: .quad 1
@@ -52,7 +55,8 @@ sed -n '/^\.section \.rdata/,/^# Paint into/{ /^# Paint into/d; p; }' src/render
 sed -n '/^# COURSE CONCEPT: integer division,/,$p' src/config.s >> "$tmp/test.S"
 cat src/history.s >> "$tmp/test.S"
 sed -e 's/^\.section \.rdata,"dr"/.section .rodata/' -e '/^\.include "src\/storage_dashboard.s"/d' src/dashboard.s >> "$tmp/test.S"
-sed 's/^\.section \.rdata,"dr"/.section .rodata/' src/storage_dashboard.s >> "$tmp/test.S"
+sed -e 's/^\.section \.rdata,"dr"/.section .rodata/' -e '/^\.include "src\/nvme_dashboard.s"/d' src/storage_dashboard.s >> "$tmp/test.S"
+sed 's/^\.section \.rdata,"dr"/.section .rodata/' src/nvme_dashboard.s >> "$tmp/test.S"
 sed 's/^\.section \.rdata,"dr"/.section .rodata/' src/controls.s >> "$tmp/test.S"
 printf '\n.section .note.GNU-stack,"",@progbits\n' >> "$tmp/test.S"
 gcc -no-pie -O2 -Wall -Wextra -Werror tests/test_dashboard.c "$tmp/test.S" -o "$tmp/test"

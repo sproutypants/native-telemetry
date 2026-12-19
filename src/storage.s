@@ -355,6 +355,7 @@ storage_worker_next:
     call storage_poll_counters
     call storage_poll_volumes
     call storage_publish
+    call nvme_tick
     mov rcx,[rip+storageEvent]
     mov edx,1000
     call WaitForSingleObject

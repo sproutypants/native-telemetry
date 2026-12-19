@@ -1,4 +1,4 @@
-# Native Telemetry v0.10 | Native Windows x64 Assembly
+# Native Telemetry v0.11 | Native Windows x64 Assembly
 .intel_syntax noprefix
 # ARCHITECTURE DIFFERENCE: RCX, RDX, R8 and R9 carry integer arguments;
 # RAX returns integer results, rather than MIPS $a0-$a3 and $v0.
@@ -50,7 +50,7 @@
 
 .section .rdata,"dr"
 className: .asciz "NativeTelemetryWindow"
-windowTitle: .asciz "Native Telemetry v0.10 | Hardware telemetry"
+windowTitle: .asciz "Native Telemetry v0.11 | Hardware telemetry"
 errorTitle: .asciz "Native Telemetry"
 errorStartup: .asciz "Could not initialize the window or timer."
 errorSave: .asciz "Could not save NativeTelemetry.ini beside the executable. Move it to a writable folder."
