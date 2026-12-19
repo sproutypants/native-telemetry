@@ -4,7 +4,7 @@
 #include <string.h>
 #include <stdlib.h>
 #define MS __attribute__((ms_abi))
-extern int32_t metrics[29],clientRect[4],peakValues[24],storageDisplay[42];
+extern int32_t metrics[29],clientRect[4],peakValues[24],storageDisplay[42],nvmeDisplay[74];
 extern void MS history_record(void);
 extern int MS history_get(int,int);
 extern int MS history_range(int,int,int *);
@@ -73,6 +73,7 @@ int main(int argc,char **argv){
  metrics[0]=3753;metrics[1]=2572;metrics[2]=3;metrics[7]=11500;metrics[8]=9400;metrics[9]=4700;metrics[10]=4525;metrics[11]=0;history_record();
  for(int i=0;i<40;i++){metrics[0]=3600+(i*23)%210;metrics[1]=2400+(i*71)%900;metrics[8]=8500+(i*283)%3100;metrics[3]=3800+(i*100)%1100;metrics[4]=2200+(i*193)%3400;metrics[5]=17;metrics[6]=12;metrics[12]=1234+(i*3)%82;metrics[13]=6370-metrics[12];metrics[14]=6370;metrics[15]=metrics[12]*10000/6370;metrics[16]=6000;metrics[17]=300000;metrics[18]=5170;metrics[19]=2810;metrics[20]=14001;metrics[21]=0;metrics[22]=250+i*120;metrics[23]=40+i*30;metrics[24]=250;metrics[25]=50;metrics[26]=7;metrics[27]=12;metrics[28]=3;history_record();}
  storageDisplay[7]=2;storageDisplay[10]=67;storageDisplay[11]=640;storageDisplay[12]=931;storageDisplay[13]=31;storageDisplay[14]=68;storageDisplay[15]=20;storageDisplay[16]=2000;storageDisplay[17]=99;
+ nvmeDisplay[0]=1;nvmeDisplay[2]=0;nvmeDisplay[3]=37;nvmeDisplay[4]=0;nvmeDisplay[5]=100;nvmeDisplay[6]=0;nvmeDisplay[7]=900;nvmeDisplay[8]=12;nvmeDisplay[9]=0;strcpy((char*)&nvmeDisplay[10],"Samsung SSD 9100 PRO 1TB");
  assert(ui_init());
  clientRect[2]=864;clientRect[3]=1260;
  draw_dashboard(1);

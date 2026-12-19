@@ -26,6 +26,7 @@ frame metrics_tick, 40
     call emi_sample
     call ram_sample
     call storage_copy_sample
+    call nvme_copy_sample
     finish 40
 
 .include "src/cpu.s"
@@ -41,3 +42,5 @@ frame metrics_tick, 40
 .include "src/ram.s"
 
 .include "src/storage.s"
+
+.include "src/nvme.s"

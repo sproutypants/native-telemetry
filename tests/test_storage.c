@@ -36,6 +36,7 @@ uint64_t MS CreateThread(void*a,uint64_t b,void*c,void*d,unsigned e,void*f){(voi
 int MS CloseHandle(uint64_t h){(void)h;return 1;}
 int MS SetEvent(uint64_t h){(void)h;return 1;}
 int MS WaitForSingleObject(uint64_t h,unsigned ms){(void)h;(void)ms;return 0;}
+void MS nvme_tick(void){}
 int main(void){
  assert(storage_convert(0,1048576)==100);
  assert(storage_convert(2,123)==123);

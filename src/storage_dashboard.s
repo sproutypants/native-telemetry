@@ -250,4 +250,10 @@ storage_draw_next:
     lea r9,[rip+storageMore]
     call text_at
 storage_dash_done:
+    mov rcx,[rsp+40]
+    mov edx,[rsp+72]
+    add edx,12
+    call draw_nvme_dashboard
     finish 120
+
+.include "src/nvme_dashboard.s"

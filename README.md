@@ -12,6 +12,6 @@ Install LLVM with `clang` and `lld-link` on PATH. Run `build.cmd`, then launch `
 
 Windows x64. AMD CPU temperature and clock require the supported Ryzen Master SDK and administrator privileges. NVIDIA metrics require NVML. PSU telemetry currently targets the Corsair HX1500i.
 
-Storage uses Windows PDH aggregate physical disk counters and fixed logical volume capacity. SMART health and device temperature are not included.
+Storage uses Windows PDH aggregate physical disk counters and fixed logical volume capacity. NVMe SMART health uses native read-only storage queries every five storage samples (device compatibility and privileges vary).
 
 Unsupported readings display N/A.
