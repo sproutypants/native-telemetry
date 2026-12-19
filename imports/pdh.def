@@ -1,0 +1,7 @@
+LIBRARY PDH.dll
+EXPORTS
+PdhOpenQueryA
+PdhAddEnglishCounterA
+PdhCollectQueryData
+PdhGetFormattedCounterValue
+PdhCloseQuery

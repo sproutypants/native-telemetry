@@ -1,4 +1,4 @@
-# Native Telemetry v0.9 | Native Windows x64 Assembly
+# Native Telemetry v0.10 | Native Windows x64 Assembly
 .intel_syntax noprefix
 # ARCHITECTURE DIFFERENCE: RCX, RDX, R8 and R9 carry integer arguments;
 # RAX returns integer results, rather than MIPS $a0-$a3 and $v0.
@@ -43,14 +43,14 @@
 .equ CARD, 0x261b13
 .equ BORDER, 0x463426
 .equ PLOT, 0x1c130c
-.equ MIN_W, 440
+.equ MIN_W, 880
 .equ MIN_H, 1332
-.equ DEFAULT_W, 480
+.equ DEFAULT_W, 960
 .equ DEFAULT_H, 1342
 
 .section .rdata,"dr"
 className: .asciz "NativeTelemetryWindow"
-windowTitle: .asciz "Native Telemetry v0.9 | Hardware telemetry"
+windowTitle: .asciz "Native Telemetry v0.10 | Hardware telemetry"
 errorTitle: .asciz "Native Telemetry"
 errorStartup: .asciz "Could not initialize the window or timer."
 errorSave: .asciz "Could not save NativeTelemetry.ini beside the executable. Move it to a writable folder."
@@ -126,6 +126,7 @@ create_window:
     call amd_start
     call psu_start
     call gpu_start
+    call storage_start
     mov rcx, [rip+window]
     mov edx, 1
     mov r8d, 1000
@@ -156,6 +157,7 @@ message_done:
     setl al
     movzx eax, al
     mov [rsp+104], eax
+    call storage_stop
     call gpu_stop
     call psu_stop
     call amd_stop
@@ -169,6 +171,7 @@ startup_fail:
     lea r8, [rip+errorTitle]
     mov r9d, 16
     call MessageBoxA
+    call storage_stop
     call gpu_stop
     call psu_stop
     call amd_stop

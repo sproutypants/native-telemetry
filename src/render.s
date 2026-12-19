@@ -39,6 +39,16 @@ unitRPM: .asciz " RPM"
 unitGiB: .asciz " GiB"
 unitMT: .asciz " MT/s"
 unitMHz: .asciz " MHz"
+label22: .asciz "Read bandwidth"
+label23: .asciz "Write bandwidth"
+label24: .asciz "Read IOPS"
+label25: .asciz "Write IOPS"
+label26: .asciz "Read latency"
+label27: .asciz "Write latency"
+label28: .asciz "Avg. queue depth"
+unitMiBs: .asciz " MiB/s"
+unitMs: .asciz " ms"
+unitNone: .asciz ""
 .align 8
 # Each row: label pointer, unit pointer. Two 64-bit addresses = 16 bytes.
 rowTable:
@@ -47,6 +57,8 @@ rowTable:
     .quad label7,unitV,label8,unitW,label9,unitC,label10,unitC,label11,unitRPM
     .quad label12,unitGiB,label13,unitGiB,label14,unitGiB,label15,unitPct,label16,unitMT,label17,unitMHz
     .quad label18,unitMHz,label19,unitMHz,label20,unitMHz,label21,unitPct
+    .quad label22,unitMiBs,label23,unitMiBs,label24,unitNone,label25,unitNone
+    .quad label26,unitMs,label27,unitMs,label28,unitNone
 .data
 .align 8
 paintStruct: .zero 72
@@ -116,6 +128,14 @@ format_number:
     jbe format_fraction
     cmp eax,11
     je format_integer
+    cmp eax,22
+    jb format_old_clock
+    cmp eax,24
+    jb format_fraction
+    cmp eax,25
+    ja format_fraction
+    jmp format_integer
+format_old_clock:
     cmp eax,18
     jae format_integer
     cmp eax,16
@@ -152,6 +172,14 @@ maybe_fraction:
     jbe append_fraction
     cmp eax,11
     je append_unit
+    cmp eax,22
+    jb fraction_old_clock
+    cmp eax,24
+    jb append_fraction
+    cmp eax,25
+    ja append_fraction
+    jmp append_unit
+fraction_old_clock:
     cmp eax,18
     jae append_unit
     cmp eax,16

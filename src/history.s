@@ -2,11 +2,14 @@
 # division/remainder. A fixed circular buffer overwrites its oldest sample.
 # Only the UI thread writes/reads it. Invalid samples (-1) make chart gaps.
 .equ HISTORY_LEN, 60
-.equ METRIC_COUNT, 16
+.equ METRIC_COUNT, 24
 .data
 .align 4
 .globl peakValues
-peakValues: .long -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1
+peakValues:
+.rept METRIC_COUNT
+    .long -1
+.endr
 .bss
 .align 4
 historyData: .zero HISTORY_LEN*METRIC_COUNT*4
@@ -22,6 +25,11 @@ history_record:
     lea rdx,[rip+metrics]
     xor ecx,ecx
 history_copy:
+    cmp ecx,16
+    jb history_read
+    cmp ecx,22
+    jb history_peak_skip
+history_read:
     mov eax,[rdx+rcx*4]
     mov [r8+rcx*4],eax
     # Session high water mark; missing observations never erase a peak.
@@ -51,6 +59,11 @@ history_record_done:
 history_get:
     cmp ecx,METRIC_COUNT
     jae history_missing
+    cmp ecx,16
+    jb history_position
+    cmp ecx,22
+    jb history_missing
+history_position:
     cmp edx,HISTORY_LEN
     jae history_missing
     mov eax,HISTORY_LEN
