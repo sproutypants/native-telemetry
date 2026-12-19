@@ -16,6 +16,9 @@ fontSizes: .long 17,21,13,18,26
 fontWeights: .long 400,600,400,500,600
 .data
 .align 8
+panelLeft: .long 0
+panelRight: .long 0
+.align 8
 uiObjects:
 fontBody: .quad 0
 fontHead: .quad 0
@@ -146,9 +149,11 @@ frame ui_style,56
 frame draw_panel,88
     mov [rsp+32],rcx
     mov [rsp+40],r9
-    mov dword ptr [rsp+48],12
+    mov eax,[rip+panelLeft]
+    add eax,12
+    mov [rsp+48],eax
     mov [rsp+52],edx
-    mov eax,[rip+clientRect+8]
+    mov eax,[rip+panelRight]
     sub eax,12
     mov [rsp+56],eax
     mov [rsp+60],r8d
@@ -163,7 +168,9 @@ frame draw_panel,88
     lea rdx,[rsp+48]
     mov r8,[rip+brushCard]
     call FillRect
-    mov dword ptr [rsp+56],16
+    mov eax,[rip+panelLeft]
+    add eax,16
+    mov [rsp+56],eax
     mov rcx,[rsp+32]
     lea rdx,[rsp+48]
     mov r8,[rsp+40]
@@ -198,7 +205,8 @@ frame draw_row,72
     lea r10,[rip+rowTable]
     mov r9,[r10+rax]
     mov rcx,[rsp+32]
-    mov edx,28
+    mov edx,[rip+panelLeft]
+    add edx,28
     mov r8d,[rsp+44]
     call text_at
     mov rcx,[rsp+32]
@@ -216,7 +224,7 @@ row_style:
     mov rcx,[rsp+32]
     mov rdx,rax
     mov r8d,[rsp+44]
-    mov r9d,[rip+clientRect+8]
+    mov r9d,[rip+panelRight]
     sub r9d,28
     call draw_right
     finish 72
@@ -277,6 +285,9 @@ frame draw_hero,72
     cmp eax,3
     jb hero_color
     mov r8d,BLUE
+    cmp eax,22
+    jb hero_color
+    mov r8d,GOLD
 hero_color:
     lea r10,[rip+metrics]
     cmp dword ptr [r10+rax*4],-1
@@ -395,6 +406,9 @@ chart_grid:
     cmp dword ptr [rsp+48],12
     jb chart_pen
     mov rdx,[rip+penRAM]
+    cmp dword ptr [rsp+48],22
+    jb chart_pen
+    mov rdx,[rip+penPSU]
 chart_pen:
     call SelectObject
     mov [rsp+128],rax
@@ -452,6 +466,9 @@ chart_sample:
     cmp dword ptr [rsp+48],12
     jb chart_dot
     mov r8,[rip+brushRAM]
+    cmp dword ptr [rsp+48],22
+    jb chart_dot
+    mov r8,[rip+brushPSU]
 chart_dot:
     call FillRect
     mov rcx,[rsp+40]
@@ -517,6 +534,10 @@ chart_done:
 
 frame draw_dashboard,120
     mov [rsp+40],rcx
+    mov dword ptr [rip+panelLeft],0
+    mov eax,[rip+clientRect+8]
+    shr eax,1
+    mov [rip+panelRight],eax
     # Header and live count from current, not historical, metrics.
     style fontSmall,MUTED
     text 16,14,systemHeader
@@ -561,7 +582,7 @@ live_append_loop:
     mov rcx,[rsp+40]
     lea rdx,[rsp+80]
     mov r8d,14
-    mov r9d,[rip+clientRect+8]
+    mov r9d,[rip+panelRight]
     sub r9d,16
     call draw_right
 
@@ -572,7 +593,7 @@ live_append_loop:
     style fontSmall,MUTED
     mov dword ptr [rsp+48],28
     mov dword ptr [rsp+52],80
-    mov eax,[rip+clientRect+8]
+    mov eax,[rip+panelRight]
     sub eax,28
     mov [rsp+56],eax
     mov dword ptr [rsp+60],101
@@ -582,7 +603,7 @@ live_append_loop:
     lea r9,[rsp+48]
     mov dword ptr [rsp+32],0x8020
     call DrawTextA
-    mov eax,[rip+clientRect+8]
+    mov eax,[rip+panelRight]
     shr eax,1
     mov [rsp+64],eax
     mov rcx,[rsp+40]
@@ -595,7 +616,7 @@ live_append_loop:
     mov edx,1
     mov r8d,[rsp+64]
     add r8d,6
-    mov r9d,[rip+clientRect+8]
+    mov r9d,[rip+panelRight]
     sub r9d,28
     mov dword ptr [rsp+32],105
     call draw_hero
@@ -609,7 +630,7 @@ live_append_loop:
     mov eax,[rsp+64]
     add eax,6
     mov [rsp+48],eax
-    mov eax,[rip+clientRect+8]
+    mov eax,[rip+panelRight]
     sub eax,28
     mov [rsp+56],eax
     chart 1,20
@@ -633,7 +654,7 @@ live_append_loop:
     # Clip the driver-reported model if it is longer than the panel.
     mov dword ptr [rsp+48],28
     mov dword ptr [rsp+52],338
-    mov eax,[rip+clientRect+8]
+    mov eax,[rip+panelRight]
     sub eax,28
     mov [rsp+56],eax
     mov dword ptr [rsp+60],365
@@ -658,7 +679,7 @@ gpu_header_ready:
     mov edx,4
     mov r8d,[rsp+64]
     add r8d,6
-    mov r9d,[rip+clientRect+8]
+    mov r9d,[rip+panelRight]
     sub r9d,28
     mov dword ptr [rsp+32],370
     call draw_hero
@@ -672,7 +693,7 @@ gpu_header_ready:
     mov eax,[rsp+64]
     add eax,6
     mov [rsp+48],eax
-    mov eax,[rip+clientRect+8]
+    mov eax,[rip+panelRight]
     sub eax,28
     mov [rsp+56],eax
     chart 4,40
@@ -700,7 +721,7 @@ gpu_header_ready:
     row 8,688
     mov dword ptr [rsp+48],28
     mov dword ptr [rsp+52],716
-    mov eax,[rip+clientRect+8]
+    mov eax,[rip+panelRight]
     sub eax,28
     mov [rsp+56],eax
     mov dword ptr [rsp+60],784
@@ -723,7 +744,7 @@ gpu_header_ready:
     row 12,976
     mov dword ptr [rsp+48],28
     mov dword ptr [rsp+52],1004
-    mov eax,[rip+clientRect+8]
+    mov eax,[rip+panelRight]
     sub eax,28
     mov [rsp+56],eax
     mov dword ptr [rsp+60],1068
@@ -776,7 +797,7 @@ dash_ram_status:
 dash_status:
     mov dword ptr [rsp+48],16
     mov dword ptr [rsp+52],1230
-    mov eax,[rip+clientRect+8]
+    mov eax,[rip+panelRight]
     sub eax,16
     mov [rsp+56],eax
     mov dword ptr [rsp+60],1251
@@ -786,4 +807,8 @@ dash_status:
     mov dword ptr [rsp+32],0x8020
     call DrawTextA
 dash_done:
+    mov rcx,[rsp+40]
+    call draw_storage_dashboard
     finish 120
+
+.include "src/storage_dashboard.s"

@@ -4,7 +4,7 @@
 #include <string.h>
 #include <stdlib.h>
 #define MS __attribute__((ms_abi))
-extern int32_t metrics[22],clientRect[4],peakValues[16];
+extern int32_t metrics[29],clientRect[4],peakValues[24],storageDisplay[42];
 extern void MS history_record(void);
 extern int MS history_get(int,int);
 extern int MS history_range(int,int,int *);
@@ -71,14 +71,15 @@ int main(int argc,char **argv){
  assert(history_scale(100,29,39,60)==0&&history_scale(5000,29,39,60)==60);
  metrics[0]=-1;history_record();assert(history_get(0,59)==-1&&peakValues[0]==3080);
  metrics[0]=3753;metrics[1]=2572;metrics[2]=3;metrics[7]=11500;metrics[8]=9400;metrics[9]=4700;metrics[10]=4525;metrics[11]=0;history_record();
- for(int i=0;i<40;i++){metrics[0]=3600+(i*23)%210;metrics[1]=2400+(i*71)%900;metrics[8]=8500+(i*283)%3100;metrics[3]=3800+(i*100)%1100;metrics[4]=2200+(i*193)%3400;metrics[5]=17;metrics[6]=12;metrics[12]=1234+(i*3)%82;metrics[13]=6370-metrics[12];metrics[14]=6370;metrics[15]=metrics[12]*10000/6370;metrics[16]=6000;metrics[17]=300000;metrics[18]=5170;metrics[19]=2810;metrics[20]=14001;metrics[21]=0;history_record();}
+ for(int i=0;i<40;i++){metrics[0]=3600+(i*23)%210;metrics[1]=2400+(i*71)%900;metrics[8]=8500+(i*283)%3100;metrics[3]=3800+(i*100)%1100;metrics[4]=2200+(i*193)%3400;metrics[5]=17;metrics[6]=12;metrics[12]=1234+(i*3)%82;metrics[13]=6370-metrics[12];metrics[14]=6370;metrics[15]=metrics[12]*10000/6370;metrics[16]=6000;metrics[17]=300000;metrics[18]=5170;metrics[19]=2810;metrics[20]=14001;metrics[21]=0;metrics[22]=250+i*120;metrics[23]=40+i*30;metrics[24]=250;metrics[25]=50;metrics[26]=7;metrics[27]=12;metrics[28]=3;history_record();}
+ storageDisplay[7]=2;storageDisplay[10]=67;storageDisplay[11]=640;storageDisplay[12]=931;storageDisplay[13]=31;storageDisplay[14]=68;storageDisplay[15]=20;storageDisplay[16]=2000;storageDisplay[17]=99;
  assert(ui_init());
- clientRect[2]=424;clientRect[3]=1260;
+ clientRect[2]=864;clientRect[3]=1260;
  draw_dashboard(1);
  assert(lines>195&&rects>20&&texts>20&&model_draws==1);
  if(argc==2){svg=fopen(argv[1],"w");assert(svg);}
- if(svg)fprintf(svg,"<svg xmlns='http://www.w3.org/2000/svg' width='464' height='1306' viewBox='0 0 464 1306'><rect width='464' height='1306' fill='#0b0f16'/>\n");
- clientRect[2]=464;clientRect[3]=1270;
+ if(svg)fprintf(svg,"<svg xmlns='http://www.w3.org/2000/svg' width='944' height='1306' viewBox='0 0 944 1306'><rect width='944' height='1306' fill='#0b0f16'/>\n");
+ clientRect[2]=944;clientRect[3]=1270;
  assert(controls_create()&&buttons==3);
  DrawItem item={4,100,0,0,16,0,1,1,{0,0,146,24},0};
  if(svg)fputs("<g transform='translate(12 7)'>",svg);
@@ -97,7 +98,7 @@ int main(int argc,char **argv){
  if(svg)fputs("</g>",svg);
  if(svg){fputs("</svg>\n",svg);fclose(svg);svg=NULL;}
  // Completely unavailable history should draw the waiting text, not a line.
- for(int i=0;i<60;i++){for(int j=0;j<16;j++)metrics[j]=-1;history_record();}
+ for(int i=0;i<60;i++){for(int j=0;j<29;j++)metrics[j]=-1;history_record();}
  assert(peakValues[0]>=3753&&peakValues[8]>=9400&&peakValues[1]==9999);
  unsigned prev=lines;gpuModelText[0]=0;draw_dashboard(1);assert(lines==prev&&fallback_draws==1);
  cleanup_gdi();assert(deleted==nobj && nobj==17);

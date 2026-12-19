@@ -40,3 +40,6 @@ GetSystemFirmwareTable
 GetProcessHeap
 HeapAlloc
 HeapFree
+GetLogicalDrives
+GetDriveTypeA
+GetDiskFreeSpaceExA
